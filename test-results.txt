@@ -1,0 +1,38 @@
+test_create_and_list (test_integration.IntegrationTests.test_create_and_list) ... 127.0.0.1 - - [12/Dec/2026 13:56:12] "GET /api/tasks HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 13:56:12] "POST /api/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 13:56:12] "GET /api/tasks HTTP/1.1" 200 -
+ok
+test_delete (test_integration.IntegrationTests.test_delete) ... 127.0.0.1 - - [12/Dec/2026 13:56:13] "POST /api/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 13:56:13] "DELETE /api/tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 13:56:13] "GET /api/tasks HTTP/1.1" 200 -
+ok
+test_frontend_served (test_integration.IntegrationTests.test_frontend_served) ... 127.0.0.1 - - [12/Dec/2026 13:56:13] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 13:56:13] "GET /app.js HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 13:56:13] "GET /style.css HTTP/1.1" 200 -
+ok
+test_invalid_inputs (test_integration.IntegrationTests.test_invalid_inputs) ... 127.0.0.1 - - [12/Dec/2026 13:56:14] "POST /api/tasks HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 13:56:14] "POST /api/tasks HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 13:56:14] "POST /api/tasks HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 13:56:14] "POST /api/tasks HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 13:56:14] "GET /api/tasks HTTP/1.1" 200 -
+ok
+test_invalid_update_and_missing_task (test_integration.IntegrationTests.test_invalid_update_and_missing_task) ... 127.0.0.1 - - [12/Dec/2026 13:56:14] "POST /api/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 13:56:14] "PATCH /api/tasks/1 HTTP/1.1" 400 -
+127.0.0.1 - - [12/Dec/2026 13:56:14] "PATCH /api/tasks/9999 HTTP/1.1" 404 -
+127.0.0.1 - - [12/Dec/2026 13:56:14] "DELETE /api/tasks/9999 HTTP/1.1" 404 -
+ok
+test_persistence_after_restart (test_integration.IntegrationTests.test_persistence_after_restart) ... 127.0.0.1 - - [12/Dec/2026 13:56:15] "POST /api/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 13:56:15] "GET /api/tasks HTTP/1.1" 200 -
+ok
+test_sql_like_title_is_data (test_integration.IntegrationTests.test_sql_like_title_is_data) ... 127.0.0.1 - - [12/Dec/2026 13:56:16] "POST /api/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 13:56:16] "GET /api/tasks HTTP/1.1" 200 -
+ok
+test_update_and_reopen (test_integration.IntegrationTests.test_update_and_reopen) ... 127.0.0.1 - - [12/Dec/2026 13:56:16] "POST /api/tasks HTTP/1.1" 201 -
+127.0.0.1 - - [12/Dec/2026 13:56:16] "PATCH /api/tasks/1 HTTP/1.1" 200 -
+127.0.0.1 - - [12/Dec/2026 13:56:16] "PATCH /api/tasks/1 HTTP/1.1" 200 -
+ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 4.596s
+
+OK
